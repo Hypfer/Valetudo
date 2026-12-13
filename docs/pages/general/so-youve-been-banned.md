@@ -65,6 +65,8 @@ Thus, approaching them with the mindset of "I am the exception" is a surefire wa
 Current WR speedrun strats include "I know the official stance is, but", "I have this robot that is not listed as supported, but",
 "Cool project, thanks! When can _we_ get X", "Hello I am new and I believe this is all wrong. Instead, you should" and "Check out this marketing material of a new vacuum robot launch".
 
+Any kind of exploit of the social kind (and there are many!) gets the same treatment as any other compromised host. Healthy hosts do not run any exploits at all, so a non-zero number means killing power, format and reinstall, which I cannot (legally) do. So the next best thing is instant nullroute, or, colloquially speaking, a ban.<br/>
+Additionally, since 2026, another common source of bans is AI writing and/or people pretending that what the AI did was their doing.
 
 It is possible and likely that your intent was misunderstood; either by me or maybe also by yourself.<br/>
 This is one of the many downsides of the ruthless push for efficiency in our current world.
