@@ -369,6 +369,13 @@ The serial number should start with `P2029`.
 Rooting is pretty easy, only requiring a 3.3v USB UART Adapter, [the Dreame Breakout PCB](https://github.com/Hypfer/valetudo-dreameadapter) and almost no disassembly.
 All warranty seals stay intact.
 
+**Note:**<br/>
+Replacement PCBs for this robot aren't rootable. If it was RMA'd in the past, do not attempt to root it.
+That will permanently brick it.
+
+Do not try to find out the new SN of the new PCB.
+It will not work.
+
 #### Details
 
 **Valetudo Binary**: `aarch64`
@@ -392,6 +399,13 @@ The serial number should start with `P2028`.
 
 Rooting is pretty easy, only requiring a 3.3v USB UART Adapter, [the Dreame Breakout PCB](https://github.com/Hypfer/valetudo-dreameadapter) and almost no disassembly.
 All warranty seals stay intact.
+
+**Note:**<br/>
+Replacement PCBs for this robot aren't rootable. If it was RMA'd in the past, do not attempt to root it.
+That will permanently brick it.
+
+Do not try to find out the new SN of the new PCB.
+It will not work.
 
 #### Details
 
