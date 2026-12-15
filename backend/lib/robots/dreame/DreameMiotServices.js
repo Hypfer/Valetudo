@@ -639,6 +639,9 @@ module.exports = {
                 CLEAN_CARPET_FIRST: {
                     PIID: 2
                 },
+                AUTOMATIC_LIDAR_TOWER_RETRACTION: {
+                    PIID: 3
+                },
                 HIGH_RES_MOP_DOCK_HEATER: {
                     PIID: 8
                 },
@@ -662,6 +665,9 @@ module.exports = {
                 },
                 DUSTBAG_AUTO_DRYING: {
                     PIID: 48
+                },
+                STATUS_LED: {
+                    PIID: 61
                 }
             }
         },

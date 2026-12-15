@@ -1089,6 +1089,96 @@ class DreameQuirkFactory {
                         );
                     }
                 });
+            case DreameQuirkFactory.KNOWN_QUIRKS.AUTOMATIC_LIDAR_TOWER_RETRACTION:
+                return new Quirk({
+                    id: id,
+                    title: "Automatic Lidar Tower Retraction",
+                    description: "Decide if and how the robot should retract its Lidar tower to fit below low furniture. " +
+                        "\"aggressive\" leaves little safety margin, which leads to better coverage but also occasional top scratches on the robot.",
+                    options: ["off", "conservative", "aggressive"],
+                    getter: async () => {
+                        const res = await this.robot.miotHelper.readProperty(
+                            DreameMiotServices["GEN2"].MOP_EXPANSION.SIID,
+                            DreameMiotServices["GEN2"].MOP_EXPANSION.PROPERTIES.AUTOMATIC_LIDAR_TOWER_RETRACTION.PIID
+                        );
+
+                        switch (res) {
+                            case 2:
+                                return "aggressive";
+                            case 1:
+                                return "conservative";
+                            case 0:
+                                return "off";
+                            default:
+                                throw new Error(`Received invalid value ${res}`);
+                        }
+                    },
+                    setter: async (value) => {
+                        let val;
+
+                        switch (value) {
+                            case "aggressive":
+                                val = 2;
+                                break;
+                            case "conservative":
+                                val = 1;
+                                break;
+                            case "off":
+                                val = 0;
+                                break;
+                            default:
+                                throw new Error(`Received invalid value ${value}`);
+                        }
+
+                        return this.robot.miotHelper.writeProperty(
+                            DreameMiotServices["GEN2"].MOP_EXPANSION.SIID,
+                            DreameMiotServices["GEN2"].MOP_EXPANSION.PROPERTIES.AUTOMATIC_LIDAR_TOWER_RETRACTION.PIID,
+                            val
+                        );
+                    }
+                });
+            case DreameQuirkFactory.KNOWN_QUIRKS.STATUS_LED:
+                return new Quirk({
+                    id: id,
+                    title: "Status LED",
+                    description: "Setting this to \"off\" will turn off the status indicator LED. Only applies during cleanups for some reason.",
+                    options: ["on", "off"],
+                    getter: async () => {
+                        const res = await this.robot.miotHelper.readProperty(
+                            DreameMiotServices["GEN2"].MOP_EXPANSION.SIID,
+                            DreameMiotServices["GEN2"].MOP_EXPANSION.PROPERTIES.STATUS_LED.PIID
+                        );
+
+                        switch (res) {
+                            case 1:
+                                return "on";
+                            case 0:
+                                return "off";
+                            default:
+                                throw new Error(`Received invalid value ${res}`);
+                        }
+                    },
+                    setter: async (value) => {
+                        let val;
+
+                        switch (value) {
+                            case "on":
+                                val = 1;
+                                break;
+                            case "off":
+                                val = 0;
+                                break;
+                            default:
+                                throw new Error(`Received invalid value ${value}`);
+                        }
+
+                        return this.robot.miotHelper.writeProperty(
+                            DreameMiotServices["GEN2"].MOP_EXPANSION.SIID,
+                            DreameMiotServices["GEN2"].MOP_EXPANSION.PROPERTIES.STATUS_LED.PIID,
+                            val
+                        );
+                    }
+                });
             default:
                 throw new Error(`There's no quirk with id ${id}`);
         }
@@ -1119,7 +1209,9 @@ DreameQuirkFactory.KNOWN_QUIRKS = {
     DUSTBAG_DRYING: "9e194ec7-bc25-4187-8163-b796f213c3c3",
     HURDLE_CROSSING_MODE: "a8fcf6a3-80ed-4149-89ef-d81936b8e080",
     OBSTACLE_RETRY_CLEAN_LATER: "15f0a896-c563-4560-b897-a586bd33a312",
-    FAN_SPEED_ONE_TIME_TURBO: "017c40b7-dc24-48e8-a6e0-19d66528fa6d"
+    FAN_SPEED_ONE_TIME_TURBO: "017c40b7-dc24-48e8-a6e0-19d66528fa6d",
+    AUTOMATIC_LIDAR_TOWER_RETRACTION: "3cdbd667-0729-4b18-8aa0-74dfc613e1c3",
+    STATUS_LED: "be8d6b24-65e0-42ce-8ee4-3739c407c988"
 };
 
 module.exports = DreameQuirkFactory;
