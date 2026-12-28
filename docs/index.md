@@ -92,7 +92,7 @@ even are differs.<br/>
 This at the end of the day is simply private property with free public access as a gift to everyone.
 
 When it comes to software development, _everyone_ has access to infinite plots of undeveloped land that they can claim at any time.
-Therefore, a garden being build with a specific vision does not take away the ability for anyone else to build their own garden with a different vision.
+Therefore, a garden being built with a specific vision does not take away the ability for anyone else to build their own garden with a different vision.
 
 ### Further questions?
 
